@@ -23,6 +23,8 @@ Everything is a skill (a `SKILL.md` folder), so it works in Claude and Codex ali
 - **`org-prs`** - list all open PRs across a GitHub org or account, with CI status.
 - **`pending-releases`** - find repos with unreleased commits and show their pending changelogs.
 - **`create-github-release`** - cut a release with an auto-generated calver tag and notes, behind a confirmation step.
+- **`merge-all-dependabot-prs`** - review and merge Dependabot PRs across an org's deployable repos, catching the rare bad one.
+- **`release-all`** - cut calver releases across an org's deployable repos that have pending commits.
 
 ## Using the skills in Codex
 
