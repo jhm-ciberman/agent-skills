@@ -21,6 +21,7 @@ Everything is a skill (a `SKILL.md` folder), so it works in Claude and Codex ali
 - **`php-docblock-writing`** - the same, for PHP / Laravel docblocks.
 - **`artisan-docs-writer`** - write docs in Laravel's expressive style.
 - **`codex-docs`** - strip the docs your diff just added and let the Codex CLI rewrite them.
+- **`codex-pr`** - let the Codex CLI write the pull request title and body, then open it.
 - **`org-prs`** - list all open PRs across a GitHub org or account, with CI status.
 - **`pending-releases`** - find repos with unreleased commits and show their pending changelogs.
 - **`create-github-release`** - cut a release with an auto-generated calver tag and notes, behind a confirmation step.
