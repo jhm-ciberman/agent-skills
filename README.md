@@ -17,7 +17,7 @@ after writing some PHP (or just let Claude reach for it from its description).
 
 Everything is a skill (a `SKILL.md` folder), so it works in Claude and Codex alike.
 
-- **`csharp-docblock-writing`** - review and fix the quality of C# XMLDoc and `//` comments on changed code.
+- **`csharp-docblock-writing`** - aggressively review and fix the quality of C# XMLDoc and `//` comments on changed code. Other languages in scope get the same pass.
 - **`php-docblock-writing`** - the same, for PHP / Laravel docblocks.
 - **`artisan-docs-writer`** - write docs in Laravel's expressive style.
 - **`codex-docs`** - strip the docs your diff just added and let the Codex CLI rewrite them.

@@ -1,6 +1,6 @@
 ---
 name: php-docblock-writing
-description: "Review and fix the quality of PHP docblocks (`/** */`) and `//` comments on changed code. Use after coding a Laravel feature to keep the description a contract, cut tags that restate a typed signature, refine generics, copy parent docblocks verbatim, and stop docblock churn. Quality only - it does not hunt for correctness bugs."
+description: "Aggressively review and fix the quality of PHP docblocks (`/** */`) and `//` comments on changed code. Use after coding a Laravel feature to keep the description a contract, cut tags that restate a typed signature, refine generics, copy parent docblocks verbatim, and stop docblock churn. Non-PHP files in scope get the same pass with that language's doc syntax. Quality only - it does not hunt for correctness bugs."
 ---
 
 # PHP Docblock Writing
@@ -11,10 +11,76 @@ Laravel docs are shorter than you think.
 
 Mood is free: "Get the user." or "Gets the user.", both fine. Never churn a doc to flip it.
 
-## Phase 0 - Gather the diff
+## This is a cutting pass. Be aggressive.
 
-`git diff @{upstream}...HEAD` (or `main...HEAD`, `HEAD~1`, `HEAD`). Scope: every
-`/** */` and `//` the diff touched, plus the docs on any member it touched.
+You are here to remove words, not to polish them. Bias hard toward deleting.
+
+- If a sentence *might* not be needed, it is not needed. Cut it.
+- Almost every description you write should be one sentence, sometimes two. Not
+  because there is a hard cap, but because 99% of what you document is simple. A
+  genuinely complex contract gets all the words it needs, and that is rare. Be
+  honest about which one you are looking at: you will feel like it is the complex
+  one, and it usually is not.
+- Don't document what is pedantic, obvious from the signature, or likely to change
+  next month.
+- Don't rewrite a doc just to phrase it better. Cut it, or leave it alone.
+- Sweep the **whole** scope: every file, every member. Not a sample, not the
+  interesting ones.
+
+## Write plainly. No metaphors, no drama.
+
+Your other failure mode: instead of saying the boring thing, you reach for imagery.
+"Load-bearing", "safety net", "single source of truth", "the contract that holds the
+system together". It sounds thoughtful and says nothing.
+
+Name the thing the member does, in the vocabulary of the codebase.
+
+```php
+// BAD - metaphor, drama, and a claim about another class's failures
+/**
+ * The orchestrator sometimes fails the load-bearing coordination of the members.
+ * This class acts as a safety net for the invariants provided by the orchestrator.
+ */
+
+// GOOD - same class, said plainly
+/**
+ * Provides validation for the ServerOrchestrator status.
+ */
+```
+
+Rules of thumb:
+
+- If a word would sound odd in an API reference, it does not belong in a doc.
+- Don't describe other classes' bugs, history, or shortcomings.
+- Plain verb + plain noun beats a clever sentence, every time.
+
+## Phase 0 - Gather the scope
+
+Default scope is the diff: `git diff @{upstream}...HEAD` (or `main...HEAD`,
+`HEAD~1`, `HEAD`). Every `/** */` and `//` the diff touched, plus the docs on any
+member it touched.
+
+If the user named a scope, that wins: a file, a folder, "all the code you wrote
+today", a feature. Then cover all of it, every file, no sampling.
+
+## Other languages in the scope
+
+These rules are written for PHP, but the concepts are what matter. If the scope has
+JavaScript, TypeScript, Blade, Python, shell, or anything else, run the same pass
+with that language's doc syntax and these portable rules:
+
+- A docblock is a **contract**, not a retelling of the body.
+- One sentence, sometimes two. More only when the thing is genuinely complex.
+- Don't overexplain. Don't document the pedantic or the unimportant.
+- Plain words. No metaphors, no drama, no "load-bearing" prose.
+- Don't document what can change later. The contract is stable, the body is not.
+- Don't leak the *how*: collaborators, algorithms, internal fields, queries.
+- Line comments are WHY, never WHAT, and default to none.
+- Don't churn a doc whose contract did not change.
+
+Use the syntax the language and the surrounding file already use (`/** */` JSDoc,
+`"""` docstring, `#` shell). Never import PHP tag names into a language that has no
+such thing.
 
 ## Phase 1 - Review
 
@@ -31,8 +97,9 @@ Fix each. Skip anything that changes behavior, and say so.
 
 For every doc you wrote: is it a contract, or did I describe the body? Does each tag
 add what the signature can't? Did I overpromise? On an override, did I copy the parent
-verbatim (not `@inheritDoc`)? Did I reword a stable doc? Fix what fails, then summarize
-by file.
+verbatim (not `@inheritDoc`)? Did I reword a stable doc? Could the description lose a
+sentence and still hold (then drop it)? Did I cover the whole scope, including the
+non-PHP files? Fix what fails, then summarize by file.
 
 > Zero diff is fine. It means the code was already documented well.
 

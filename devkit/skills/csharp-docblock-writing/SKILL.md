@@ -1,6 +1,6 @@
 ---
 name: csharp-docblock-writing
-description: "Review and fix the quality of C# XMLDoc (`///`) and `//` comments on changed code. Use after coding a C# feature to strip overexplaining, keep <summary> minimal, move implementation detail out of the contract, fully document <param>/<returns>/<exception>, and stop docblock churn. Quality only - it does not hunt for correctness bugs."
+description: "Aggressively review and fix the quality of C# XMLDoc (`///`) and `//` comments on changed code. Use after coding a C# feature to strip overexplaining, keep <summary> minimal, move implementation detail out of the contract, fully document <param>/<returns>/<exception>, and stop docblock churn. Non-C# files in scope get the same pass with that language's doc syntax. Quality only - it does not hunt for correctness bugs."
 ---
 
 # C# Docblock Writing
@@ -14,12 +14,77 @@ skip `<param>`/`<returns>`, and reword stable docs. Fix that here.
 **The test for every sentence:** would deleting it change what a *caller* needs
 to know? No -> it's implementation, cut it.
 
-## Phase 0 - Gather the diff
+## This is a cutting pass. Be aggressive.
 
-`git diff @{upstream}...HEAD` (fall back to `git diff main...HEAD`,
-`git diff HEAD~1`, or `git diff HEAD` for uncommitted work). Scope: every `///`
-and `//` the diff added or changed, plus the docs on any public/protected member
-it touched. If an arg named a file, scope to that.
+You are here to remove words, not to polish them. Bias hard toward deleting.
+
+- If a sentence *might* not be needed, it is not needed. Cut it.
+- Almost every `<summary>` you write should be one sentence, sometimes two. Not
+  because there is a hard cap, but because 99% of what you document is simple.
+  A genuinely complex contract gets all the words it needs, and that is rare.
+  Be honest about which one you are looking at: you will feel like it is the
+  complex one, and it usually is not.
+- Don't document what is pedantic, obvious from the signature, or likely to
+  change next month.
+- Don't rewrite a doc just to phrase it better. Cut it, or leave it alone.
+- Sweep the **whole** scope: every file, every member. Not a sample, not the
+  interesting ones.
+
+## Write plainly. No metaphors, no drama.
+
+Your other failure mode: instead of saying the boring thing, you reach for
+imagery. "Load-bearing", "safety net", "single source of truth", "the contract
+that holds the system together". It sounds thoughtful and says nothing.
+
+Name the thing the member does, in the vocabulary of the codebase.
+
+```csharp
+// BAD - metaphor, drama, and a claim about another class's failures
+/// <summary>
+/// The orchestrator sometimes fails the load-bearing coordination of the members.
+/// This class acts as a safety net for the invariants provided by the orchestrator.
+/// </summary>
+
+// GOOD - same class, said plainly
+/// <summary>
+/// Provides validation for the <see cref="ServerOrchestrator"/> status.
+/// </summary>
+```
+
+Rules of thumb:
+
+- If a word would sound odd in an API reference, it does not belong in a doc.
+- Don't describe other classes' bugs, history, or shortcomings.
+- Plain verb + plain noun beats a clever sentence, every time.
+
+## Phase 0 - Gather the scope
+
+Default scope is the diff: `git diff @{upstream}...HEAD` (fall back to
+`git diff main...HEAD`, `git diff HEAD~1`, or `git diff HEAD` for uncommitted
+work). Every `///` and `//` the diff added or changed, plus the docs on any
+public/protected member it touched.
+
+If the user named a scope, that wins: a file, a folder, "all the code you wrote
+today", a feature. Then cover all of it, every file, no sampling.
+
+## Other languages in the scope
+
+These rules are written for C#, but the concepts are what matter. If the scope
+has TypeScript, GDScript, Python, shell, or anything else, run the same pass with
+that language's doc syntax and these portable rules:
+
+- A docblock is a **contract**, not a retelling of the body.
+- One sentence, sometimes two. More only when the thing is genuinely complex.
+- Don't overexplain. Don't document the pedantic or the unimportant.
+- Plain words. No metaphors, no drama, no "load-bearing" prose.
+- Don't document what can change later. The contract is stable, the body is not.
+- Don't leak the *how*: collaborators, algorithms, internal fields, queries.
+- Line comments are WHY, never WHAT, and default to none.
+- Don't churn a doc whose contract did not change.
+
+Use the syntax the language and the surrounding file already use (`/** */` JSDoc,
+`##` GDScript, `"""` docstring). Never import C# tag names into a language that
+has no such thing.
 
 ## Phase 1 - Review
 
@@ -42,7 +107,8 @@ Re-read every docblock you just wrote or changed and interrogate it:
 - Did I overpromise a guarantee the code doesn't actually make?
 - Did I reword a stable docblock whose contract didn't change? Revert it.
 - Did I document every `<param>`, `<returns>`, `<exception>`, `<typeparam>`?
-- Could the `<summary>` lose a sentence and still hold?
+- Could the `<summary>` lose a sentence and still hold? Then drop it.
+- Did I cover the whole scope, including the non-C# files?
 
 Fix anything that fails. This pass exists because the act of "helpfully"
 documenting is exactly when you reintroduce the leaks Phase 1 just removed.
