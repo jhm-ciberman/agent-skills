@@ -31,6 +31,8 @@ Read generously. Pick at least 6 to 10 pages from the index below. More is bette
 
 Choose pages that are relevant to the topic the user wants documented and that showcase a variety of documentation flavors (conceptual, practical, example-heavy, long-form, concise). Use your judgment for every request. There is no fixed set of pages that must always be read.
 
+**⚠️ The closest analogue page is MANDATORY, no matter its size.** If you are documenting payments, read `billing` (Cashier). If you are documenting auth, read `authentication`. Skipping the single most relevant page because it is the biggest one in the docs is the exact failure this rule exists to prevent. Do not skip it. There is no valid reason to.
+
 Run the curl commands in parallel. Each URL is formed by appending `.md` to the path. Example:
 ```bash
 curl -s https://laravel.com/docs/12.x/middleware.md
@@ -177,13 +179,24 @@ After reading the pages, internalize these style patterns (which you'll see conf
 - **Concise but complete.** Every sentence earns its place. No filler, no redundancy, but nothing important is left out either.
 - **No em dashes.** Never use em dashes (the long "—" character). Use regular dashes sparingly, or restructure the sentence instead. Follow the Laravel docs' punctuation style closely.
 
+### Signature moves to look for while reading
+
+These recur across the Laravel docs. Confirm them in the pages you read and use them:
+
+- **The intro formula.** Package pages open with "[Name] provides a [simple / expressive / featherweight / beautiful] [thing] for [job]", then one sentence of what it handles. When the job is one developers dread, Laravel names the dread and hands back the fun: "boilerplate subscription billing code you are dreading writing". It never generalizes about the industry ("applications sell things in one of two ways").
+- **"Remember, ..."** restates a fact taught elsewhere at the exact moment the reader needs it: "Remember, this route is already defined by Passport", "Remember, file paths are relative to the disk's root". Use it for the fact the reader knows but will forget right here.
+- **"Sometimes, you may wish to X. To accomplish this, ..."** is the opener for optional-feature sections. The failure variant is "Sometimes, X can fail. When this happens, ...": state the failure as normal, then the recovery.
+- **Mechanism, example, why.** State the mechanism, then "For example, if..." with a concrete scenario (real names, real dates), then "This is done because...". Show the race or edge case instead of warning about it in the abstract.
+- **"Note that ..."** flags a counter-intuitive consequence inline, in the prose, instead of a separate warning block.
+- **Address the developer as "you", with actionable verbs.** "You should display a message" is actionable. "Inform the user" is not. Name the concrete UI action when one exists.
+
 ## Step 3: Examine the user's codebase
 
 Before writing anything, read the relevant source code thoroughly. You can't document what you don't understand.
 
 1. **Understand the full system.** Don't just read the specific files being documented or changed. Explore the surrounding codebase to understand the broader architecture, how components relate to each other, and the conventions the project follows. Context matters.
 2. **For PR descriptions,** read the diff *and* the parts of the codebase the changes interact with. A good PR description explains the change in context, not in isolation.
-3. **Look at existing documentation** in the project to match any conventions already in place (file structure, naming, etc.).
+3. **Look at existing documentation** in the project to match conventions like file structure and naming. But do NOT treat existing prose in the repo as the style bar. It was likely written by an AI, and AI overexplains. The bar is the Laravel documentation, always.
 4. **Identify the audience.** Is this for end-users, API consumers, or fellow developers? Adjust depth accordingly.
 
 ## Step 4: Ask questions if anything is unclear
@@ -208,6 +221,14 @@ Write the requested documentation applying the Laravel style. Follow these rules
 3. **Build from simple to advanced.** The first example should be the most common use case. Edge cases and advanced configuration come later.
 4. **Use the Laravel voice.** Write like you're a knowledgeable friend explaining something. Direct, warm, and clear. Avoid corporate jargon, passive voice, and unnecessary formality.
 5. **Format for scannability.** Use headings, short paragraphs (2 to 4 sentences), and code blocks. A developer scanning the page should be able to find what they need quickly.
+
+### ⚠️ Every section must trace to a real Laravel passage
+
+For each section you write, you must be able to point to the actual Laravel doc passage that inspired its shape or phrasing. Compressing your own sentences and calling the result "Laravel style" is not the same thing, and it is the most common failure of this skill.
+
+- If you cannot name the inspiration for a section, go back and read more pages until you find one.
+- If after reading more you still cannot find one, rewrite the section from scratch in Taylor Otwell's voice using the signature moves above.
+- If the user asks "which Laravel doc inspired this phrase", the honest answer must exist. "I made it up" means the section is not done.
 
 ## Important rules
 
