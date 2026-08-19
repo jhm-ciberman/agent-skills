@@ -19,6 +19,7 @@ Everything is a skill (a `SKILL.md` folder), so it works in Claude and Codex ali
 
 - **`csharp-docblock-writing`** - aggressively review and fix the quality of C# XMLDoc and `//` comments on changed code. Other languages in scope get the same pass.
 - **`php-docblock-writing`** - the same, for PHP / Laravel docblocks.
+- **`taylor-would-be-proud-about-your-docs`** - audit the PHP docs in your worktree against the style Laravel itself uses, by reading the framework source instead of guessing at it.
 - **`artisan-docs-writer`** - write docs in Laravel's expressive style.
 - **`codex-docs`** - strip the docs your diff just added and let the Codex CLI rewrite them.
 - **`codex-pr`** - let the Codex CLI write the pull request title and body, then open it.
