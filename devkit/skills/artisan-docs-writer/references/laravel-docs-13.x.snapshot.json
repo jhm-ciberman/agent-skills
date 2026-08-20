@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/laravel/docs.git",
+  "branch": "13.x",
+  "commit": "e3f1383674280eebb3ccfc513b6e7bc12ec0e1f8",
+  "vendoredAt": "2026-08-20",
+  "markdownFiles": 105,
+  "license": "laravel-13.x/license.md"
+}

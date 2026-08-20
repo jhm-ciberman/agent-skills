@@ -23,172 +23,79 @@ The user's request: $ARGUMENTS
 
 ## Step 1: Read Laravel documentation to absorb the writing style
 
-You MUST read real Laravel documentation pages using `curl` to absorb the writing style firsthand. Do NOT use the WebFetch tool. It uses an intermediate AI model that would lose the literal prose style. Use raw `curl` and read the full output yourself.
+The complete Laravel 13.x documentation is vendored under [references/laravel-13.x](references/laravel-13.x). Read the local Markdown files directly. Do not use `curl`, WebFetch, web search, or remembered Laravel prose in place of these references.
 
-**CRITICAL: Always read the FULL curl output. Do NOT use `head`, `tail`, or any form of truncation. Do NOT paginate. You need the complete prose to capture the style.**
+Read the closest analogue and at least seven additional pages before writing. The closest analogue is mandatory even when it is the largest file. For example, use `billing.md` for payments, `authentication.md` for authentication, `queues.md` for background work, and `filesystem.md` for storage.
 
-Read generously. Pick at least 6 to 10 pages from the index below. More is better. Context window is not a concern. The more Laravel prose you absorb, the more natural the output will sound.
+Choose the other pages for useful contrast:
 
-Choose pages that are relevant to the topic the user wants documented and that showcase a variety of documentation flavors (conceptual, practical, example-heavy, long-form, concise). Use your judgment for every request. There is no fixed set of pages that must always be read.
+- Read conceptual introductions such as `authentication.md`, `cache.md`, or `events.md` to study how Laravel establishes vocabulary and motivation.
+- Read task-oriented references such as `filesystem.md`, `http-client.md`, or `validation.md` to study method introductions, examples, defaults, and alternatives.
+- Read failure-heavy passages in `billing.md`, `errors.md`, or `queues.md` to study exceptions, warnings, delayed state changes, and recovery.
+- Include both concise reference sections and longer workflows instead of choosing only short files.
 
-**⚠️ The closest analogue page is MANDATORY, no matter its size.** If you are documenting payments, read `billing` (Cashier). If you are documenting auth, read `authentication`. Skipping the single most relevant page because it is the biggest one in the docs is the exact failure this rule exists to prevent. Do not skip it. There is no valid reason to.
+Read every selected file completely. If a tool truncates a large file, continue from the exact stopping point until you reach the end. Searching a file can help you find a passage again, but search results do not replace reading the complete file.
 
-Run the curl commands in parallel. Each URL is formed by appending `.md` to the path. Example:
-```bash
-curl -s https://laravel.com/docs/12.x/middleware.md
-```
+The paths in this skill are relative to this `SKILL.md`. To list the available pages, use `rg --files references/laravel-13.x`. To find a passage after reading the pages, use `rg -n "search terms" references/laravel-13.x`.
 
-### Full Laravel 12.x Documentation Index
+## Step 2: Examine how the passages are written
 
-Use this index to choose which pages to read. All URLs follow the pattern `https://laravel.com/docs/12.x/<slug>.md`
+Examine how Laravel introduces a task, leads into code, explains a result, and presents an exception. The approach differs by section, so use only patterns that perform the same explanatory job.
 
-**Prologue:**
-- `releases` : Release Notes
-- `upgrade` : Upgrade Guide
-- `contributions` : Contribution Guide
+### Choose the order from the reader's task
 
-**Getting Started:**
-- `installation` : Installation
-- `configuration` : Configuration
-- `ai` : Agentic Development
-- `structure` : Directory Structure
-- `frontend` : Frontend
-- `starter-kits` : Starter Kits
-- `deployment` : Deployment
+- Open with the concrete feature, problem, or task the reader came to solve, not a general observation about the industry.
+- Introduce a conceptual model before the first procedure when the reader needs that model to understand the procedure.
+- Present the common or default path before optional variants.
+- Add advanced configuration only after the reader can complete the basic task.
+- Separate two approaches when their setup or behavior differs enough to affect the reader's choice.
+- State a prerequisite immediately before the operation that requires it.
+- Keep method reference sections terse, but give workflows and unfamiliar concepts enough room to be understood.
 
-**Architecture Concepts:**
-- `lifecycle` : Request Lifecycle
-- `container` : Service Container
-- `providers` : Service Providers
-- `facades` : Facades
+### Name the actor and the action
 
-**The Basics:**
-- `routing` : Routing
-- `middleware` : Middleware
-- `csrf` : CSRF Protection
-- `controllers` : Controllers
-- `requests` : Requests
-- `responses` : Responses
-- `views` : Views
-- `blade` : Blade Templates
-- `vite` : Asset Bundling
-- `urls` : URL Generation
-- `session` : Session
-- `validation` : Validation
-- `errors` : Error Handling
-- `logging` : Logging
+- When responsibility matters, name the actor: `you`, the application, the framework or SDK, or the external service.
+- When several services or servers participate, use their full names wherever a shorter label would be ambiguous.
+- Do not make an abstract result or operation perform an action when the real actor matters to the reader.
+- A method or operation may still be the subject when ownership is already clear or the result matters more than the actor.
+- Prefer active voice when it clarifies ownership, but use passive voice when the actor is irrelevant.
+- Prefer the exact domain noun over `it`, `the system`, `the process`, or another vague substitute.
+- Address the developer with a concrete action when the documentation requires them to do something.
+- Distinguish what the application does, what the framework does, and what an external service does.
+- Use `may` for an option, `should` for a recommendation, and a direct instruction for a required step.
+- Split a sentence when it tries to carry the mechanism, result, exception, and UI response at once.
 
-**Digging Deeper:**
-- `artisan` : Artisan Console
-- `broadcasting` : Broadcasting
-- `cache` : Cache
-- `collections` : Collections
-- `concurrency` : Concurrency
-- `context` : Context
-- `contracts` : Contracts
-- `events` : Events
-- `filesystem` : File Storage
-- `helpers` : Helpers
-- `http-client` : HTTP Client
-- `localization` : Localization
-- `mail` : Mail
-- `notifications` : Notifications
-- `packages` : Package Development
-- `processes` : Processes
-- `queues` : Queues
-- `rate-limiting` : Rate Limiting
-- `search` : Search
-- `strings` : Strings
-- `scheduling` : Task Scheduling
+### Lead into examples and code
 
-**Security:**
-- `authentication` : Authentication
-- `authorization` : Authorization
-- `verification` : Email Verification
-- `encryption` : Encryption
-- `hashing` : Hashing
-- `passwords` : Password Reset
+- Introduce an example by naming the reader's goal and the exact method or property that accomplishes it.
+- Show the most common runnable example before variations.
+- Explain method arguments in call order when the reader needs to understand what each one means.
+- Give the reader enough context to understand the code, then show the code before adding secondary details.
+- After the example, explain only a return value, default, side effect, or constraint that is not obvious from the code.
+- Use a concrete scenario to explain a race, delayed state change, or other counter-intuitive behavior.
+- Say when a model, class, value, or name in an example is illustrative and is not supplied by the product.
 
-**Database:**
-- `database` : Getting Started
-- `queries` : Query Builder
-- `pagination` : Pagination
-- `migrations` : Migrations
-- `seeding` : Seeding
-- `redis` : Redis
-- `mongodb` : MongoDB
+### Make transitions carry information
 
-**Eloquent ORM:**
-- `eloquent` : Getting Started
-- `eloquent-relationships` : Relationships
-- `eloquent-collections` : Collections
-- `eloquent-mutators` : Mutators / Casts
-- `eloquent-resources` : API Resources
-- `eloquent-serialization` : Serialization
-- `eloquent-factories` : Factories
+- Use "By default" to state the normal behavior before showing how to change it.
+- Use "Alternatively" when the next passage presents a genuine second approach.
+- State a failure condition first, then use "When this happens" to introduce its result or recovery.
+- Use "For example" for a concrete case that makes an abstract rule easier to see.
+- Use "Remember" only for a fact established earlier that matters again at this exact point.
+- Use "Note that" for a consequence the reader could reasonably miss.
+- Use "However" to introduce a real limitation, exception, or contrast.
+- Explain why a behavior exists when that reason changes what the reader should do or prevents a likely mistake.
 
-**AI:**
-- `ai-sdk` : AI SDK
-- `mcp` : MCP
-- `boost` : Boost
+### Structure and edit for the finished page
 
-**Testing:**
-- `testing` : Getting Started
-- `http-tests` : HTTP Tests
-- `console-tests` : Console Tests
-- `dusk` : Browser Tests
-- `database-testing` : Database
-- `mocking` : Mocking
-
-**Packages:**
-- `billing` : Cashier (Stripe)
-- `cashier-paddle` : Cashier (Paddle)
-- `dusk` : Dusk
-- `envoy` : Envoy
-- `fortify` : Fortify
-- `folio` : Folio
-- `homestead` : Homestead
-- `horizon` : Horizon
-- `mix` : Mix
-- `octane` : Octane
-- `passport` : Passport
-- `pennant` : Pennant
-- `pint` : Pint
-- `precognition` : Precognition
-- `prompts` : Prompts
-- `pulse` : Pulse
-- `reverb` : Reverb
-- `sail` : Sail
-- `sanctum` : Sanctum
-- `scout` : Scout
-- `socialite` : Socialite
-- `telescope` : Telescope
-- `valet` : Valet
-
-## Step 2: Analyze the style patterns
-
-After reading the pages, internalize these style patterns (which you'll see confirmed in the text):
-
-- **Conversational but authoritative.** Laravel docs speak directly to "you" as a developer. They say "you may", "you should", "of course", "in fact". Warm and confident, never stiff or robotic.
-- **Progressive disclosure.** Start with the simplest use case, then layer complexity. Don't frontload every option. The reader should feel guided, not overwhelmed.
-- **Practical code examples.** Prose and code alternate naturally. Explain a concept in 1 to 3 sentences, then show it. Don't write long blocks of prose without code, and don't dump code without context.
-- **Explains the "why".** Don't just show *what* to do. Explain *why* it works that way. Give the reader mental models, not just instructions.
-- **Clear structure.** Use a table of contents at the top. Use headings and subheadings generously. Each section should be self-contained enough to link to.
-- **Tips and warnings.** Use `> [!NOTE]`, `> [!TIP]`, and `> [!WARNING]` blockquotes for important callouts. Sparingly, not on every paragraph.
-- **Cross-references.** Link to related topics naturally within the prose (e.g., "as mentioned in the documentation on [views](/docs/...)").
-- **Concise but complete.** Every sentence earns its place. No filler, no redundancy, but nothing important is left out either.
-- **No em dashes.** Never use em dashes (the long "—" character). Use regular dashes sparingly, or restructure the sentence instead. Follow the Laravel docs' punctuation style closely.
-
-### Signature moves to look for while reading
-
-These recur across the Laravel docs. Confirm them in the pages you read and use them:
-
-- **The intro formula.** Package pages open with "[Name] provides a [simple / expressive / featherweight / beautiful] [thing] for [job]", then one sentence of what it handles. When the job is one developers dread, Laravel names the dread and hands back the fun: "boilerplate subscription billing code you are dreading writing". It never generalizes about the industry ("applications sell things in one of two ways").
-- **"Remember, ..."** restates a fact taught elsewhere at the exact moment the reader needs it: "Remember, this route is already defined by Passport", "Remember, file paths are relative to the disk's root". Use it for the fact the reader knows but will forget right here.
-- **"Sometimes, you may wish to X. To accomplish this, ..."** is the opener for optional-feature sections. The failure variant is "Sometimes, X can fail. When this happens, ...": state the failure as normal, then the recovery.
-- **Mechanism, example, why.** State the mechanism, then "For example, if..." with a concrete scenario (real names, real dates), then "This is done because...". Show the race or edge case instead of warning about it in the abstract.
-- **"Note that ..."** flags a counter-intuitive consequence inline, in the prose, instead of a separate warning block.
-- **Address the developer as "you", with actionable verbs.** "You should display a message" is actionable. "Inform the user" is not. Name the concrete UI action when one exists.
+- Name headings after the task or concept a reader will look for.
+- Add a table of contents when the target documentation convention and the page's length call for one.
+- Link to prerequisite or deeper documentation when repeating it would interrupt the current task.
+- Use a note for a prerequisite, scope boundary, or useful fact that does not belong in the main flow.
+- Use a warning for a dangerous action, unsupported combination, security risk, or other consequence the reader must not miss.
+- Keep normal behavior in the prose instead of turning every important sentence into a callout.
+- Use the next sentence for a new result, default, caveat, or option instead of restating the same conclusion.
+- When the source passage is literal, keep the corresponding sentence literal instead of adding an aphorism, metaphor, or balanced slogan.
 
 ## Step 3: Examine the user's codebase
 
@@ -216,23 +123,38 @@ Do not guess. Ask. It is better to ask one or two good questions upfront than to
 
 Write the requested documentation applying the Laravel style. Follow these rules:
 
-1. **Start with a clear introduction** that tells the reader what this thing is and why they'd care, in 2 to 3 sentences max.
-2. **Use practical, runnable examples.** Don't show abstract pseudocode. Show real code that someone could paste and adapt.
-3. **Build from simple to advanced.** The first example should be the most common use case. Edge cases and advanced configuration come later.
-4. **Use the Laravel voice.** Write like you're a knowledgeable friend explaining something. Direct, warm, and clear. Avoid corporate jargon, passive voice, and unnecessary formality.
-5. **Format for scannability.** Use headings, short paragraphs (2 to 4 sentences), and code blocks. A developer scanning the page should be able to find what they need quickly.
+1. Use the passages from Step 2 to choose the structure and sentence shapes that fit this particular documentation.
+2. Use practical, runnable examples when code is the clearest way to teach the task.
+3. Begin with the common path, then add the variants, failures, and advanced configuration this audience needs.
+4. Do not apply a pattern that you cannot support with a passage you read in Step 1.
 
-### ⚠️ Every section must trace to a real Laravel passage
+## Step 6: Perform the visible sentence-by-sentence audit
 
-For each section you write, you must be able to point to the actual Laravel doc passage that inspired its shape or phrasing. Compressing your own sentences and calling the result "Laravel style" is not the same thing, and it is the most common failure of this skill.
+This step is mandatory. Do not summarize it, perform it privately, replace it with a table, or merely claim that every sentence passed. Output the complete audit in chat before presenting the work as finished.
 
-- If you cannot name the inspiration for a section, go back and read more pages until you find one.
-- If after reading more you still cannot find one, rewrite the section from scratch in Taylor Otwell's voice using the signature moves above.
-- If the user asks "which Laravel doc inspired this phrase", the honest answer must exist. "I made it up" means the section is not done.
+Audit every prose sentence you added or rewrote. This includes sentences in paragraphs, callouts, table cells, and code comments. Treat headings, labels, and other prose fragments as sentences for this audit. Do not audit executable code.
+
+For every sentence, output this exact sequence:
+
+```text
+> The exact sentence from the documentation.
+
+Inspiration: billing.md, "Relevant Section"
+
+> The exact sentence or short passage from the Laravel documentation that inspired it.
+```
+
+The Laravel passage must genuinely justify the sentence's rhetorical purpose, grammatical shape, and choice of words. A passage is not valid merely because it shares a generic word or construction such as "you should", "sometimes", or "for example". The source must be a real Laravel documentation passage, not prose from the user's repository, the user's own sentence, or something written earlier in the conversation.
+
+If you cannot provide a valid passage, output the unsupported sentence and say `Inspiration: none`. Rewrite or delete it immediately. Then output the replacement sentence with its valid Laravel passage.
+
+After any rewrite or deletion, restart the audit from the first changed sentence. A rewrite can make neighboring prose redundant or change how a paragraph reads. Continue looping until one complete visible pass justifies every sentence without an `Inspiration: none` result.
+
+Before finishing, re-read the actual final file or response and perform the complete visible audit against that exact text one last time. The published documentation must match the successfully audited wording. "I made it up" or an approximate source match means the work is not done.
 
 ## Important rules
 
-- Do NOT mention that you read Laravel docs or that you're imitating a style. The output should simply *be* well-written documentation.
+- Do NOT mention the style imitation inside the documentation itself. The visible sentence-by-sentence audit in chat is mandatory and is the only exception.
 - Do NOT copy Laravel-specific content. Only absorb the *writing style* and *structural patterns*.
 - Do NOT over-explain. Trust that the reader is a developer who understands basic concepts.
 - Do NOT add meta-commentary like "this documentation covers..." Just start writing the actual docs.
