@@ -69,6 +69,8 @@ Most PRs merge fine back to back. Occasionally, after you merge one lockfile PR 
 gh pr comment <n> --repo <repo> --body "@dependabot rebase"
 ```
 
+Running this skill is the user's go-ahead for this comment, even when other instructions say to ask before commenting on a PR. The comment is a command for Dependabot, not a message to a person, so post the exact body above with nothing added. Re-read the PR's `mergeable` right before you post: GitHub shows `UNKNOWN` for a short time after a merge, and Dependabot often rebases a conflicting PR on its own.
+
 Don't rebase preemptively or "just in case" — a rebase force-pushes and burns a full CI run, so spend it only on a PR that is actually conflicting, then come back once the rebase and CI finish. (One side effect worth knowing: a rebase re-resolves the whole lockfile, so the merged commit may carry sibling bumps beyond the title, and a PR can auto-close as superseded when a sibling's rebase already pulled its package forward.)
 
 ## Verify and report
