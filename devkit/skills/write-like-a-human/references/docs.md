@@ -4,6 +4,16 @@ The reader came to do something: install, configure, call an API, fix a problem.
 
 Before you write a page, ask what it is for. Write what helps the reader do the task or make a decision, and leave the rest out.
 
+## Read the page and its siblings first
+
+Before you write anything, read the whole page your text goes into, starting with its headings, and read a few sibling pages in the same folder. You are looking for three things:
+
+- **Where your text belongs.** Put a new section where a reader scanning the headings would look for it, at the same level as its neighbors. A section about how a login behaves doesn't go under "Platform Setup", even if the paragraph you replaced was there.
+- **How headings are named.** Name a new heading the way the headings around it are named.
+- **How the docs already handle a similar topic.** Another page may cover the same kind of problem. Follow its shape, and link to it instead of explaining the idea again.
+
+If an AI wrote those pages, use their structure but not their prose. For docs in the Laravel voice, use the `artisan-docs-writer` skill.
+
 ## Two examples written by people
 
 From an SDK's docs:
@@ -38,8 +48,6 @@ Every note should help the reader do something. If you can't say what the reader
 - Your opinion of the reader's system ("deliberate but short").
 - Every edge case. Document the ones a reader will actually hit.
 
-## Match the project
-
-Read a few existing pages first and follow their structure, headings and tone. If an AI wrote those pages, use their structure but not their prose. For docs in the Laravel voice, use the `artisan-docs-writer` skill.
+## READMEs
 
 A README usually needs little: what it is, how to install and run it, and what a new person would get wrong.

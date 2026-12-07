@@ -33,6 +33,15 @@ The reader wanted only the last four words: "Here is what I found:". The list of
 
 A short question gets a short answer, and code that explains itself needs no comment. But length is not the main measure of a good text. Shape is.
 
+## Read where the text goes
+
+Most texts are not alone. A section goes into a page, a page sits next to other pages, a PR joins the repo's past PRs, and a comment goes into a file. The reader meets your text in that place, so read the place before you write:
+
+- **The whole document.** When you add or change a part of a longer text, read the whole document first, starting with its outline: the headings, in order. In this skill, "the whole text" always means the whole document, not only the part you are writing.
+- **A few siblings of the same kind.** Other pages in the same docs folder, recent PRs in the repo, other comments in the file. Look at how they are organized, how they name their headings, and how they handle a topic like yours.
+
+You tend to skip this when the change looks small, like rewriting one note on a page. Small changes are where it goes wrong most often, because the new part reads fine alone and is still in the wrong place, with a heading that doesn't match its neighbors.
+
 ## Shape
 
 How a text looks matters as much as what it says, and often more. Readers decide in a second if a text is easy or hard, just from its shape. A compressed reply of ten sentences can be far more tiring than a PR body of eighty sentences with good structure, because the short one gives the eye nowhere to land.
@@ -52,7 +61,7 @@ Good format comes from the content. A fixed template of headers and bold labels 
 
 ## Write in passes
 
-You will usually need more than one pass, just like a person does. The first passes are about the whole text. Is the order right? Does a part belong somewhere else? Should two sections be joined, or one split? Does a part need to exist at all? The later passes are about sentences.
+You will usually need more than one pass, just like a person does. The first passes are about the whole text, which is the whole document when you are changing a part of one. Is the order right? Does your part belong where you put it, or somewhere else in the document? Does its heading match the headings around it? Should two sections be joined, or one split? Does a part need to exist at all? The later passes are about sentences.
 
 A pass is allowed to throw the structure away. When you notice the text would work better in a different order or shape, rebuild it. Patching a structure that doesn't work gives worse text than starting it again.
 
@@ -111,12 +120,12 @@ A chat message, a PR, a docs page and a store page each have their own tone: how
 | A store page, a landing page, app store text, a launch email, other copy that sells | [references/marketing.md](references/marketing.md) |
 | Code comments and docblocks | [references/code-comments.md](references/code-comments.md) |
 
-If the project already has text of the same kind, read a few examples first. If an AI wrote them, copy their structure but not their prose. If the user has their own writing rules or output style, theirs win.
+The project's own texts of the same kind come first, as described in [Read where the text goes](#read-where-the-text-goes). If an AI wrote them, copy their structure but not their prose. If the user has their own writing rules or output style, theirs win.
 
 ## Reviewing and revising
 
-Reviewing a text works like writing it. Read the whole thing once as the reader would, and ask the same questions: who reads it, what they want, what they must do. Then look at the shape, decide what to cut, move, join or split, and only then fix sentences. Read it again at the end. If it now reads choppy or stiff, you overcorrected.
+Reviewing a text works like writing it. Read the whole document once as the reader would, starting with its outline, and ask the same questions: who reads it, what they want, what they must do. Then look at the shape, decide what to cut, move, join or split, and only then fix sentences. Read it again at the end. If it now reads choppy or stiff, you overcorrected.
 
-When the user gives feedback, they usually point at one place, but they are showing you a kind of problem. Look at the whole text again, not just that sentence. The cause is often in the structure. At the same time, keep what was working. Feedback on one point doesn't mean the rest was wrong, and the newest comment shouldn't take over the whole text.
+When the user gives feedback, they usually point at one place, but they are showing you a kind of problem. Look at the whole document again, outline included, not just that sentence. The cause is often in the structure. At the same time, keep what was working. Feedback on one point doesn't mean the rest was wrong, and the newest comment shouldn't take over the whole text.
 
 Keep the facts the reader needs and the meaning, and don't touch text the user wrote by hand unless they ask. When you report what you changed, keep it short.
