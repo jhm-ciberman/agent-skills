@@ -45,6 +45,10 @@ Only act on repos the org has marked deployable via the `release-to-deploy` cust
    ```
    Keep only PRs whose repo is in the eligible list. Ignore human PRs entirely.
 
+## Check for supply chain incidents
+
+Green CI doesn't mean a dependency is safe. A compromised package builds fine. Before you merge anything, search the web for active npm and Composer supply chain incidents (your training data won't know about recent ones). If an incident names packages, grep the lockfile diffs of the PRs for them and set aside every PR that touches one. If nothing is active, say so in one line and move on.
+
 ## Merge them
 
 Most of these just merge. Walk the list and squash-merge every PR that's passing CI and mergeable (delete the branch, matching the repo's settings):
@@ -52,6 +56,8 @@ Most of these just merge. Walk the list and squash-merge every PR that's passing
 ```bash
 gh pr merge <n> --repo <repo> --squash --delete-branch
 ```
+
+Run one `gh pr merge` per Bash call, never a loop or a script over the list. The user wants to see each merge as its own command. PRs in different repos can go in parallel. Keep PRs in the same repo one after another.
 
 Slow down only for the exceptions:
 
@@ -85,6 +91,7 @@ Don't rebase preemptively or "just in case" — a rebase force-pushes and burns 
 **IMPORTANT:**
 - Expect to merge almost everything. The skill exists to catch the rare exception, not to scrutinize routine bumps.
 - Don't merge a PR with failing CI, and don't blind-merge an unfamiliar major — glance first.
+- Check for active supply chain incidents before the first merge. One `gh pr merge` per command, never a loop.
 - Only rebase a PR that is actually conflicting. Don't waste CI rebasing preemptively.
 - Only touch repos tagged `release-to-deploy = true`, minus any the user excluded. Never merge human PRs.
 - Merging is not deploying — this skill never cuts a release. Verify merges landed.
